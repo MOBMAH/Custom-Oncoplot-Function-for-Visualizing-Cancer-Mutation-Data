@@ -1,0 +1,31 @@
+---
+title: "Oncoplot"
+author: "Mobina Mahmoodzade"
+date: "2023-01-02"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+The result of oncoplot function from maftools package for the first 40 genes.
+
+```{r echo=FALSE, fig.height=8.27, fig.keep='all', fig.width=11.69, results='hide'}
+library(maftools)
+maf = system.file('extdata', 'tcga_laml.maf.gz', package = 'maftools')
+maf = read.maf(maf = maf)
+oncoplot(maf, top = 40, showTumorSampleBarcodes = FALSE, draw_titv = TRUE)
+```
+
+# Comparison of the Plots:
+
+1. There is a little difference between the number of samples in the title.
+2. The 40th gene is not similar. Also the frequencies of the last 20 genes are not the same.
+3. The order of the colors in the right bar plot vary; which is not a problem.
+4. Some contrasts are notices in titv plot.
+
+```{r echo=FALSE, fig.height=8.27, fig.width=11.69}
+source("main.R")
+my_oncoplot(maf_file = "tcga_laml.maf", top = 40, show_sample_names = FALSE)
+```
